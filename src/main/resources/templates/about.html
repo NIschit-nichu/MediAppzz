@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About | Doctor Assist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <script th:src="@{/js/theme-toggle.js}" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+	<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="text-center flex justify-center my-[10vh]">
+<h1 class="w-[75vw] text-[6vw] text-center font-['poppins'] font-bold leading-[15vh] leading-[10vh] tracking-tighter">we help &nbsp;<span><img class="w-[15vw] inline rounded-xl border-[1px] border-[#182133] border-solid" th:src="@{/images/doaesth.jpg}"> </span>create moments,design dreams for&nbsp;<span><img class="w-[15vw] h-[25vh] inline rounded-full border border-[#182133] border-solid" th:src="@{/images/a7b33fcecdd22722a95a503ac2d52be2.jpg}"> </span> and amplify experiences for humanity.</h1>
+</div>
+<div class="flex bg-white text-black py-5">
+    <!-- fs -->
+    <div>
+        <div class="flex justify-around">
+    <h1 class="text-[4vw] font-[poppins] font-bold">Etcetera</h1>
+    <p class="text-[1vw] font-[poppins] font-bold py-[10vh]">Our culture newsletter<br>
+<span class="font-light italic">Join 15,000+ Readers</span></p>
+</div>
+<p class="text-[1vw] font-medium px-3">Want to get your finger on the pulse? Sign up to our newsletter, Etcetera, and join over 15k people getting the latest in design, branding and culture news.</p>
+</div>
+<div class=" flex flex-col justify-center items-center">
+    <div class="py-[5vh] flex justify-center">
+        <img class=" w-[40vw] h-[75vh]" src="https://cdn.prod.website-files.com/67c31392fdfd613a8b633f20/6928e709b25b7105affa1a31_weareexample_3772745027354295916_s2025-11-27-11.17.697_story.jpeg">
+</div>
+<h1 class="text-[3vw] font-['poppins'] font-bold px-[12vw] tracking-tight">Why the Middle East is becoming hospitality’s new centre of gravity</h1>
+<p class=" px-[12vw] text-[1.2vw] tracking-[.001vw] ">From listening bars to matcha cafés, sober nightlife and cultural powerhouses like MDLBEAST and Yas Island, the Middle East is shifting how the world thinks about travel and social spaces. Here is wh</p>
+</div>
+</div>
+<div class="my-[10vh] ">
+<h1 class="text-[4vw] font-['oswald'] py-[10vh] text-center">Our Trusted Sponser</h1>
+<div class="relative">
+    <p class="absolute captalize top-[30%] left-10 text-[1vw] font-['inter'] w-[40vw] font-semibold">They don’t pay or borrow for attention. They craft culture-defining moments and world-class destinations to earn loyalty, trust and connection that can last a lifetime.</p>
+    <img th:src="@{/images/692067ef2e73d20bd99209f9_67d6e0a442fc281ac05ffe86_wmih-p-2000.jpg}">
+    <h1 class="uppercase absolute top-40 left-10 text-[2vw] font-['poppins'] w-[30vw] font-bold">The brands that win today are experienced, remembered and talked about.</h1>
+</div>
+
+
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

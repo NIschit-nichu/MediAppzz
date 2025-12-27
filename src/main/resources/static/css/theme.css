@@ -1,0 +1,108 @@
+:root {
+    color-scheme: dark;
+    --bg-main: #020617;
+    --bg-elevated: rgba(15, 23, 42, 0.9);
+    --text-main: #e5e7eb;
+    --accent-blue: #2563eb;
+    --accent-blue-soft: rgba(37, 99, 235, 0.7);
+}
+
+/* Light mode vars will be toggled by JS */
+:root.light {
+    color-scheme: light;
+    --bg-main: #f8fafc;
+    --bg-elevated: rgba(255, 255, 255, 0.8);
+    --text-main: #0f172a;
+}
+
+body {
+    background: radial-gradient(circle at top, #1e293b, var(--bg-main));
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    min-height: 100vh;
+}
+
+/* Glass cards */
+.glass {
+    background: var(--bg-elevated);
+    border-radius: 20px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+}
+
+/* Blue button */
+.btn-primary {
+    background: var(--accent-blue);
+    color: white;
+    border-radius: 9999px;
+    padding: 0.55rem 1.35rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+    box-shadow: 0 10px 30px var(--accent-blue-soft);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 16px 40px rgba(37, 99, 235, 0.8);
+}
+
+/* Links */
+.nav-link {
+    color: #cbd5f5;
+    font-size: 0.8rem;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+/* Badges, pills etc. */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.65rem;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+/* Scroll areas */
+.scroll-y-soft {
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.scroll-y-soft::-webkit-scrollbar {
+    width: 5px;
+}
+.scroll-y-soft::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.5);
+    border-radius: 9999px;
+}
+/* ✅ FORCE DARK TEXT IN LIGHT MODE */
+.light body {
+  color: #000000;
+}
+
+.light .text-slate-200,
+.light .text-slate-300,
+.light .text-slate-400,
+.light .text-slate-500 {
+  color: #111827 !important; /* near-black */
+}
+
+.light .text-slate-100 {
+  color: #000000 !important;
+}
+.light h1,
+.light h2,
+.light h3,
+.light h4,
+.light h5 {
+  color: #000000;
+}
+

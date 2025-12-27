@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Profile | Doctor Assist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <script th:src="@{/js/theme-toggle.js}" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+	<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="flex-1 max-w-4xl mx-auto px-4 py-8">
+    <div class="glass p-6">
+        <div class="flex items-start gap-4 mb-4">
+			<div class="w-16 h-16 rounded-2xl overflow-hidden bg-slate-800/80
+			            flex items-center justify-center text-sm shrink-0">
+
+			    <!-- If doctor image exists -->
+			    <img th:if="${doctor.imageUrl != null}"
+			         th:src="@{${doctor.imageUrl}}"
+			         alt="Doctor image"
+			         class="w-full h-full object-cover" />
+
+			    <!-- Fallback: First letter if image missing -->
+			    <span th:if="${doctor.imageUrl == null}"
+			          th:text="${#strings.substring(doctor.name,0,1)}"
+			          class="text-lg font-semibold">
+			        D
+			    </span>
+			</div>
+
+            <div>
+                <h1 class="text-lg font-semibold" th:text="${doctor.name}">Doctor Name</h1>
+                <p class="text-xs text-slate-400" th:text="${doctor.specialization}">Speciality</p>
+                <p class="text-xs text-slate-400">
+                    Rating: <span th:text="${doctor.rating}">4.7</span> ⭐
+                </p>
+            </div>
+        </div>
+
+        <p class="text-sm text-slate-300 mb-4" th:text="${doctor.description}">
+            Doctor description…
+        </p>
+
+        <h2 class="text-sm font-semibold mb-2">Book an appointment</h2>
+
+        <form th:action="@{/appointments/book}" method="post" class="grid gap-3 text-xs md:grid-cols-2">
+            <input type="hidden" name="doctorId" th:value="${doctor.id}"/>
+
+            <div class="md:col-span-1">
+                <label class="block mb-1 text-slate-400">Your name</label>
+                <input name="patientName" required
+                       class="w-full rounded-md bg-slate-900/70 border border-slate-700 px-2 py-1">
+            </div>
+
+            <div class="md:col-span-1">
+                <label class="block mb-1 text-slate-400">Age</label>
+                <input type="number" name="patientAge" required min="0" max="120"
+                       class="w-full rounded-md bg-slate-900/70 border border-slate-700 px-2 py-1">
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block mb-1 text-slate-400">Describe your problem</label>
+                <textarea name="problemDescription" rows="3" required
+                          class="w-full rounded-md bg-slate-900/70 border border-slate-700 px-2 py-2"></textarea>
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block mb-1 text-slate-400">Severity</label>
+                <select name="severity" required
+                        class="w-full rounded-md bg-slate-900/70 border border-slate-700 px-2 py-1">
+                    <option value="Critical">Critical</option>
+                    <option value="Mild">Mild</option>
+                    <option value="Sustainable">Sustainable</option>
+                    <option value="Normal">Normal</option>
+                </select>
+            </div>
+
+            <div class="md:col-span-2">
+                <button type="submit" class="btn-primary w-full text-xs">
+                    Book now
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

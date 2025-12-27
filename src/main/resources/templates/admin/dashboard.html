@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | Doctor Assist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+<header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <span class="font-semibold text-sm">Admin · Doctor Assist</span>
+        <span class="text-[0.7rem] text-slate-400">Basic auth protected</span>
+    </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-8">
+    <div class="glass p-5">
+        <div class="flex items-center justify-between mb-4">
+            <h1 class="text-sm font-semibold">Incoming appointments</h1>
+            <span class="text-[0.7rem] text-slate-400">
+                Total:
+                <span th:text="${#lists.size(appointments)}">0</span>
+            </span>
+        </div>
+
+        <div class="overflow-x-auto text-xs">
+            <table class="min-w-full border-collapse">
+                <thead class="bg-slate-900/80">
+                <tr class="text-[0.7rem] text-slate-400">
+                    <th class="px-2 py-2 text-left">ID</th>
+                    <th class="px-2 py-2 text-left">User</th>
+                    <th class="px-2 py-2 text-left">Doctor</th>
+                    <th class="px-2 py-2 text-left">Severity</th>
+                    <th class="px-2 py-2 text-left">Status</th>
+                    <th class="px-2 py-2 text-left">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${appointments}" class="border-b border-slate-800/80">
+                    <td class="px-2 py-2" th:text="${a.id}">1</td>
+                    <td class="px-2 py-2">
+                        <span th:text="${a.user.name}">User Name</span>
+                        <br>
+                        <span class="text-[0.65rem] text-slate-400"
+                              th:text="${a.user.email}">email@example.com</span>
+                    </td>
+                    <td class="px-2 py-2">
+                        <span th:text="${a.doctor.name}">Doctor Name</span>
+                        <br>
+                        <span class="text-[0.65rem] text-slate-400"
+                              th:text="${a.doctor.specialization}">Speciality</span>
+                    </td>
+                    <td class="px-2 py-2" th:text="${a.severity}">Mild</td>
+                    <td class="px-2 py-2">
+                        <span class="badge" th:text="${a.status}">PENDING</span>
+                    </td>
+                    <td class="px-2 py-2">
+                        <form th:action="@{'/admin/appointments/' + ${a.id} + '/arrange'}"
+                              method="post"
+                              th:if="${a.status == 'PENDING'}">
+                            <button type="submit" class="btn-primary text-[0.7rem] px-3 py-1">
+                                Arrange &amp; Notify
+                            </button>
+                        </form>
+                        <span th:if="${a.status != 'PENDING'}"
+                              class="text-[0.7rem] text-green-400">arranged successfully!!!</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

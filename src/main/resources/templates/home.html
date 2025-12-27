@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Assist | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <script th:src="@{/js/theme-toggle.js}" defer></script>
+</head>
+<body class="flex flex-col min-h-screen">
+	<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="text-[3vw] font-['Poppins'] text-[#7AB7F8] flex justify-center mt-10 font-bold ">
+<h1 class="w-[50vw] text-center uppercase">Patient-First Healthcare Agency
+for Hospitals & Health Tech.</h1>
+</div>
+<main class="flex-1 flex items-center">
+    <section class="max-w-5xl mx-auto px-4 py-10">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="glass p-8">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">
+                    Find the right <span class="text-blue-400">doctor</span> in seconds.
+                </h1>
+                <p class="text-slate-300 mb-4 text-sm md:text-base">
+                    Doctor Assist helps you discover specialists, submit appointment requests,
+                    track your consultation history, and stay informed via smart email updates.
+                </p>
+                <ul class="space-y-2 text-xs md:text-sm text-slate-300 mb-6">
+                    <li>• AI-assisted guidance (OpenAI chatbot)</li>
+                    <li>• Simple booking with severity &amp; problem description</li>
+                    <li>• Admin dashboard to manage appointments</li>
+                    <li>• Modern dark / light glass UI</li>
+                </ul>
+
+                <div class="flex flex-wrap gap-3 items-center">
+                    <a th:href="@{/oauth2/authorization/google}" class="btn-primary">
+                        Get Started with Google
+                    </a>
+                    <span class="text-[0.7rem] text-slate-400">
+                        Secure OAuth2 login · No password stored
+                    </span>
+                </div>
+            </div>
+
+            <div class="hidden md:block">
+                <div class="glass p-5 text-sm text-slate-200">
+                    <h2 class="font-semibold mb-3 text-xs uppercase tracking-wide text-slate-400">
+                        Live System Snapshot
+                    </h2>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span>Database</span><span class="text-green-400">Online</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Mail Service</span><span class="text-blue-300">Configured</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Google Login</span><span class="text-amber-300">Ready</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Chatbot</span><span class="text-slate-400">API key pending</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-[0.7rem] text-slate-500 mt-3">
+                    Login above to access your dashboard and book a specialist.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+<div class=" flex justify-center items-center">
+   <video class="w-[90vw] rounded-xl border border-slate-800" autoplay muted loop>
+    <source th:src="@{/videos/doctorstock.mp4}" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+</div>
+<br><br>
+<hr class="border-slate-700 mx-5]">
+<div class="mt-[10vh] px-[5vw]">
+    <h1 class="text-[3vw] font-['Oswald'] text-[#7AB7F8]">Healthcare Industries We Serve</h1>
+    <p class="text-[2vw] leading-[4.5vh] py-[7vh] ">Our healthcare domain expertise helps us design compliant, patient-first digital products that improve care delivery, engagement, and outcomes.</p>
+    <div class="flex justify-center items-center gap-10 flex-wrap">
+<div class="w-[400px] h-[300px] bg-slate-900 rounded-2xl p-5 ">
+    <h2 class="text-[1.5vw] text-[#7AB7F8] mb-[8vh]">Hospitals & Clinics</h2>
+    <p>We design digital experiences that simplify appointments, patient management, and care delivery.
+Our solutions help healthcare providers enhance efficiency while keeping patients at the center.</p>
+</div>
+<div class="w-[400px] h-[300px] bg-slate-900 rounded-2xl p-5 ">
+    <h2 class="text-[1.5vw] text-[#7AB7F8] mb-[8vh]">HealthTech & Medical Startups</h2>
+    <p>We collaborate with healthcare innovators to design scalable, compliant digital health products.
+    From MVPs to full platforms, we transform complex medical ideas into intuitive user experiences.</p>
+</div>
+<div class="w-[400px] h-[300px] bg-slate-900 rounded-2xl p-5 ">
+    <h2 class="text-[1.5vw] text-[#7AB7F8] mb-[8vh]">Telemedicine & Remote Care</h2>
+    <p>We create seamless telehealth experiences that connect patients and providers effortlessly.
+    Our designs focus on accessibility, trust, and ease of use across devices.
+    
+    </p>
+</div>
+<div class="w-[400px] h-[300px] bg-slate-900 rounded-2xl p-5 ">
+    <h2 class="text-[1.5vw] text-[#7AB7F8] mb-[8vh]">Medical Devices & Diagnostics</h2>
+    <p>We design interfaces that simplify data interpretation and clinical workflows.
+    By focusing on clarity and precision, we ensure medical data supports faster, confident decisions.</p>
+</div>
+<div class="w-[400px] h-[300px] bg-slate-900 rounded-2xl p-5 ">
+    <h2 class="text-[1.5vw] text-[#7AB7F8] mb-[8vh]">Healthcare AI & Data Platforms</h2>
+    <p>We design human-centered experiences for AI-driven healthcare solutions.
+    Our approach ensures transparency, usability, and trust while unlocking the full potential of healthcare data.</p>
+</div>
+    </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact | Doctor Assist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <script th:src="@{/js/theme-toggle.js}" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+	<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="flex-1 max-w-3xl mx-auto px-4 py-10">
+    <div class="glass p-6">
+        <h1 class="text-2xl font-bold mb-3">Contact Us</h1>
+        <p class="text-sm text-slate-300 mb-4">
+            This is a demo project. Replace this with your real support email, phone,
+            or contact form when you deploy for production.
+        </p>
+
+        <p class="text-sm text-slate-300 mb-4">
+            To book a consultation, simply login with Google and use the dashboard.
+        </p>
+
+        <a th:href="@{/oauth2/authorization/google}" class="btn-primary inline-flex items-center gap-2">
+            <span>Login to book a doctor</span>
+        </a>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

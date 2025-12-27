@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head></head>
+<body>
+<header th:fragment="navbar"
+        class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur">
+    <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <!-- Brand -->
+        <a th:href="@{/}" class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-2xl bg-blue-500/80 flex items-center justify-center shadow-lg shadow-blue-500/40">
+                <span class="font-bold text-white text-lg">DA</span>
+            </div>
+            <div class="flex flex-col leading-tight">
+                <span class="font-semibold text-slate-100 text-sm">Doctor Assist</span>
+                <span class="text-[0.65rem] text-slate-400">AI-assisted appointments</span>
+            </div>
+        </a>
+
+        <!-- Links + actions -->
+        <div class="flex items-center gap-6 text-xs md:text-sm">
+            <a th:href="@{/}" class="nav-link">Home</a>
+            <a th:href="@{/about}" class="nav-link">About</a>
+            <a th:href="@{/contact}" class="nav-link">Contact</a>
+
+            <!-- Theme toggle -->
+            <button id="theme-toggle" type="button"
+                    class="rounded-full border border-slate-600/60 px-3 py-1 text-[0.7rem] text-slate-300 hover:bg-slate-800/70">
+                <span id="theme-toggle-label">Dark</span> mode
+            </button>
+
+            <!-- Login / dashboard -->
+            <a th:href="@{/oauth2/authorization/google}"
+               sec:authorize="!isAuthenticated()"
+               class="btn-primary flex items-center gap-2">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                     alt="Google" class="w-4 h-4">
+                <span>Login</span>
+            </a>
+
+            <div sec:authorize="isAuthenticated()" class="flex items-center gap-3">
+                <a th:href="@{/user/dashboard}" class="text-xs text-slate-300 hover:text-blue-400">
+                    Dashboard
+                </a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit"
+                            class="text-xs text-slate-400 hover:text-red-400">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+</header>
+</body>
+</html>
